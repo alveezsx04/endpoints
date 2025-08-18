@@ -23,8 +23,8 @@ export async function FiltrarLivro(nome) {
 }
 
 export async function InserirLivro(novoLivro) {
-  const comando = `insert into livros
-    values (?, ?, ?, ?, ?, ?, ?)`;
+  const comando = `insert into livros (titulo, autor, ano_publicacao, genero, editora, preco)
+    values (?, ?, ?, ?, ?, ?)`;
 
   let [info] = await conection.query(comando, [
     novoLivro.titulo,
@@ -32,13 +32,13 @@ export async function InserirLivro(novoLivro) {
     novoLivro.ano_publicacao,
     novoLivro.genero,
     novoLivro.editora,
-    novoLivro.preco,
+    novoLivro.preco
   ]);
 
   return info.insertId;
 }
 
-export async function AlterarTenis(id, novosDados) {
+export async function AlterarLivro(novosDados, id) {
   const comando = `
         update livros
             set titulo = ?,
@@ -46,7 +46,7 @@ export async function AlterarTenis(id, novosDados) {
                 ano_publicacao = ?,
                 genero = ?,
                 editora = ?,
-                preco = ?,
+                preco = ?
          where id = ?
     `;
 
@@ -57,7 +57,7 @@ export async function AlterarTenis(id, novosDados) {
     novosDados.genero,
     novosDados.editora,
     novosDados.preco,
-    id,
+    id
   ]);
 }
 
