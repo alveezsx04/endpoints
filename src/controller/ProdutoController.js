@@ -1,4 +1,6 @@
+
 import * as repo from '../repository/ProdutoRepository.js'
+
 
 import { Router } from 'express';
 const endpoints = Router();
@@ -19,19 +21,20 @@ endpoints.get('/produto/filtro', async (req, resp) => {
 })
 
 endpoints.get('/produto/:id', async (req, resp) => {
-    
-    let id = Number(req.params.id);
+    let id = req.params.id;
     let registros = await repo.ConsultarProduto(id)
     
     resp.send(registros)
 })
 
 endpoints.post('/produto', async (req, resp) => {
-    
     let novoProduto = req.body;
 
     let id = await repo.InserirProduto(novoProduto)
-    resp.send({ novoID: id})
+
+    resp.json({
+        Novoid: id
+    })
 })
 
 endpoints.put('/produto/:id', async (req, resp) => {
